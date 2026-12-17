@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2027 Product Management Conferences Almanac</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#FAFAF8; --paper:#FFFFFF; --ink:#141414; --text:#3B3B3F; --muted:#8E8E93; --line:#E7E6E2; --line2:#D6D4CE; --wk:#F4F3F0;
+    --accent:#3F5B83; --accent-soft:#E9EEF5;
+    --india:#141414; --us:#3F5B83; --row:#A3A9B2; --online:#C9CCD1;
+    --mono:"JetBrains Mono",ui-monospace,monospace;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;font-size:13px;line-height:1.35;-webkit-font-smoothing:antialiased}
+  button{font-family:inherit;font-size:inherit;color:inherit;cursor:pointer}
+
+  header.hero{max-width:1640px;margin:0 auto;padding:34px 24px 18px;display:flex;align-items:flex-end;gap:26px;flex-wrap:wrap}
+  .yr{font-weight:200;font-size:96px;line-height:.8;letter-spacing:-.05em;color:var(--ink)}
+  .ht h1{margin:0;font-size:20px;font-weight:600;color:var(--ink);letter-spacing:-.01em}
+  .ht p{margin:4px 0 0;color:var(--muted);font-size:14px}
+  .kpis{max-width:1640px;margin:0 auto;padding:0 24px 22px;display:grid;grid-template-columns:1.15fr 1fr 1.15fr 1fr;gap:12px}
+  .kpi{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px 16px 15px;display:flex;flex-direction:column;min-width:0}
+  .kl{font-family:var(--mono);font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+  .kv{font-size:34px;font-weight:300;letter-spacing:-.03em;color:var(--ink);line-height:1.05;margin:6px 0 2px;display:flex;align-items:baseline;gap:8px}
+  .kv small{font-size:13px;font-weight:400;letter-spacing:0;color:var(--muted)}
+  .ks{font-size:12.5px;color:var(--muted)}
+  .stackbar{display:flex;height:8px;border-radius:999px;overflow:hidden;margin:12px 0 8px;background:var(--line)}
+  .stackbar i{display:block;height:100%}
+  .rlegend{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;color:var(--text)}
+  .rlegend span{display:inline-flex;align-items:center;gap:5px}
+  .rlegend b{font-weight:600;color:var(--ink)}
+  .spark{display:grid;grid-template-columns:repeat(12,1fr);gap:4px;align-items:end;height:78px;margin-top:auto;padding-top:10px}
+  .spark div{display:flex;flex-direction:column;align-items:center;gap:3px;height:100%;justify-content:flex-end;cursor:default}
+  .spark i{display:block;width:100%;background:#D9DDE4;border-radius:2px;min-height:2px}
+  .spark div.top i{background:var(--ink)}
+  .spark span{font-family:var(--mono);font-size:9px;color:var(--muted)}
+  .wbars{display:grid;grid-template-columns:auto 1fr auto;gap:5px 10px;align-items:center;margin-top:10px;font-size:12.5px}
+  .wbars .t{height:6px;background:var(--line);border-radius:999px;overflow:hidden}
+  .wbars .t i{display:block;height:100%;background:var(--accent);border-radius:999px}
+  .wbars b{font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums;text-align:right}
+  .next{cursor:pointer;transition:border-color .15s}
+  .next:hover{border-color:var(--accent)}
+  .next .nn{font-size:17px;font-weight:600;color:var(--ink);line-height:1.25;margin:8px 0 3px}
+  .next .cd{margin-top:auto;padding-top:10px;display:flex;align-items:baseline;gap:6px;color:var(--muted);font-size:12.5px}
+  .next .cd b{font-size:26px;font-weight:300;color:var(--ink);letter-spacing:-.02em}
+  @media (max-width:1100px){.kpis{grid-template-columns:1fr 1fr}}
+  @media (max-width:560px){.kpis{grid-template-columns:1fr}}
+
+  .bar{position:sticky;top:0;z-index:30;background:rgba(250,250,248,.94);backdrop-filter:blur(8px);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .bar .in{max-width:1640px;margin:0 auto;padding:10px 24px;display:flex;align-items:center;gap:10px 18px;flex-wrap:wrap}
+  .seg{display:inline-flex;background:#fff;border:1px solid var(--line2);border-radius:8px;padding:2px}
+  .seg button{border:none;background:none;padding:4px 10px;border-radius:6px;color:var(--muted);font-weight:500;display:inline-flex;align-items:center;gap:6px}
+  .seg button.on{background:var(--ink);color:#fff}
+  .sw{width:9px;height:9px;border-radius:2px;display:inline-block;flex:none}
+  .chips{display:flex;gap:6px;flex-wrap:wrap}
+  .chip{border:1px solid var(--line2);background:transparent;border-radius:999px;padding:3px 10px;color:var(--text);font-size:12.5px}
+  .chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
+  .search{border:1px solid var(--line2);border-radius:8px;padding:5px 10px;font:inherit;width:190px;outline:none;background:#fff}
+  .search:focus{border-color:var(--accent)}
+  .tog{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;cursor:pointer}
+  .tog input{accent-color:var(--accent)}
+  .count{margin-left:auto;color:var(--muted);font-size:12.5px}
+
+  .wrap{max-width:1640px;margin:0 auto;padding:16px 24px 30px}
+  .planner{display:grid;grid-template-columns:34px repeat(12,minmax(0,1fr));background:var(--paper);border:1px solid var(--line);border-radius:12px;overflow:clip}
+  .mh{position:sticky;top:51px;z-index:5;background:var(--paper);border-bottom:1px solid var(--ink);border-left:1px solid var(--line);padding:10px 8px 8px;display:flex;justify-content:space-between;align-items:baseline}
+  .mh b{font-size:14px;font-weight:600;color:var(--ink);letter-spacing:-.01em}
+  .mh span{font-family:var(--mono);font-size:10.5px;color:var(--muted)}
+  .corner{position:sticky;top:51px;z-index:5;background:var(--paper);border-bottom:1px solid var(--ink)}
+  .dn{font-family:var(--mono);font-size:11px;color:var(--muted);text-align:right;padding:6px 7px 0 0;border-bottom:1px solid var(--line)}
+  .c{border-left:1px solid var(--line);border-bottom:1px solid var(--line);padding:4px 5px 5px;min-height:30px;display:flex;flex-direction:column;gap:3px;min-width:0;position:relative}
+  .c .wd{font-family:var(--mono);font-size:9.5px;color:var(--line2);line-height:1;padding:1px 0 1px 1px}
+  .c.we{background:var(--wk)}
+  .c.we .wd{color:var(--muted)}
+  .c.na{background:repeating-linear-gradient(135deg,transparent 0 5px,var(--line) 5px 6px)}
+  .c.mon{border-top:1px solid var(--line2)}
+  .ev{display:block;width:100%;text-align:left;border:none;background:#fff;border-left:3px solid var(--rc);border-radius:3px;padding:2px 5px 3px;font-size:11.5px;font-weight:500;color:var(--ink);line-height:1.25;box-shadow:inset 0 0 0 1px var(--line);transition:background .12s, box-shadow .12s}
+  .ev.cont{font-weight:400;color:var(--muted);box-shadow:none;background:transparent}
+  .ev.free::after{content:"free";font-family:var(--mono);font-size:9px;letter-spacing:.04em;color:var(--accent);margin-left:5px;text-transform:uppercase}
+  .ev.cont.free::after{content:none}
+  .ev.online{border-left-style:dashed}
+  .ev:hover,.ev.hl{background:var(--accent-soft);box-shadow:inset 0 0 0 1px var(--accent);color:var(--ink)}
+  .tbalbl{font-family:var(--mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);writing-mode:vertical-rl;transform:rotate(180deg);text-align:center;padding:6px 0;border-top:1px solid var(--ink);background:var(--wk)}
+  .tba{border-left:1px solid var(--line);border-top:1px solid var(--ink);background:var(--wk);padding:6px 5px;display:flex;flex-direction:column;gap:3px;min-width:0}
+  .tba .ev{border-left-style:dashed}
+  .tba .when{font-family:var(--mono);font-size:9.5px;color:var(--muted);display:block;font-weight:400}
+
+  .legend{display:flex;gap:18px;flex-wrap:wrap;align-items:center;color:var(--muted);font-size:12px;margin-top:12px}
+  .legend span{display:inline-flex;align-items:center;gap:6px}
+  .lg{display:inline-block;width:14px;height:12px;border-radius:2px;background:#fff;border-left:3px solid var(--x);box-shadow:inset 0 0 0 1px var(--line)}
+  .yearround{margin-left:auto}
+  .yearround button{border:none;background:none;color:var(--accent);padding:0;text-decoration:underline;text-underline-offset:2px}
+
+  footer{text-align:center;color:var(--muted);font-size:12.5px;padding:24px 0 46px}
+  footer b{color:var(--ink);font-weight:500}
+
+  /* ticket */
+  .scrim{position:fixed;inset:0;background:rgba(20,20,20,.4);opacity:0;pointer-events:none;transition:.18s;z-index:50;display:grid;place-items:center;padding:20px}
+  .scrim.open{opacity:1;pointer-events:auto}
+  .ticket{display:grid;grid-template-columns:150px 1fr;width:min(640px,100%);background:var(--paper);border-radius:14px;box-shadow:0 30px 80px -20px rgba(0,0,0,.5);transform:translateY(10px);transition:.22s;position:relative;max-height:90vh}
+  .scrim.open .ticket{transform:none}
+  .stub{background:var(--ink);color:#fff;border-radius:14px 0 0 14px;padding:22px 16px;display:flex;flex-direction:column;align-items:flex-start}
+  .stub.us{background:var(--us)} .stub.row{background:#5E636B} .stub.online{background:#77736c}
+  .ticket::before,.ticket::after{content:"";position:absolute;left:141px;width:18px;height:18px;border-radius:50%;background:#7c7c7c;z-index:2}
+  .ticket::before{top:-9px}.ticket::after{bottom:-9px}
+  .perf{position:absolute;left:149px;top:12px;bottom:12px;border-left:2px dashed var(--line2);z-index:1}
+  .smon{font-family:var(--mono);font-size:12px;letter-spacing:.12em;opacity:.75}
+  .sday{font-size:40px;font-weight:200;line-height:1;margin:6px 0 4px;letter-spacing:-.03em}
+  .syear{font-family:var(--mono);font-size:12px;opacity:.75}
+  .sreg{margin-top:auto;font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;border:1px solid rgba(255,255,255,.4);border-radius:4px;padding:3px 6px}
+  .tmain{padding:22px 26px 22px 30px;overflow:auto;font-size:14px}
+  .tkick{font-family:var(--mono);font-size:11px;letter-spacing:.05em;color:var(--muted);text-transform:uppercase}
+  .tmain h3{font-size:23px;font-weight:600;color:var(--ink);margin:6px 0 6px;letter-spacing:-.015em;line-height:1.2}
+  .tmain p{margin:0 0 12px}
+  .stamps{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 6px}
+  .stamp{font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.07em;text-transform:uppercase;color:var(--accent);border:1.5px solid var(--accent);border-radius:4px;padding:3px 7px;transform:rotate(-2deg)}
+  .stamp:nth-child(even){transform:rotate(1.5deg)}
+  .stamp.free{background:var(--accent);color:#fff}
+  .hows{margin:10px 0 0;padding:0;list-style:none;font-size:13px}
+  .hows li{padding:6px 0;border-top:1px dashed var(--line)}
+  .hows b{color:var(--ink);font-weight:600}
+  .tip{background:var(--accent-soft);border-radius:8px;padding:9px 11px;font-size:13px;color:var(--ink);margin-top:12px}
+  .go{display:inline-flex;margin-top:16px;background:var(--ink);color:#fff;text-decoration:none;border-radius:8px;padding:9px 14px;font-weight:500}
+  .go:hover{background:var(--accent)}
+  .xclose{position:absolute;top:10px;right:12px;border:none;background:none;font-size:20px;color:var(--muted);z-index:3}
+
+  @media (max-width:1100px){
+    .scroller{overflow-x:auto;border-radius:12px;border:1px solid var(--line)}
+    .planner{min-width:1500px;border:none;border-radius:0}
+    .mh,.corner{position:static}
+    .dn{position:sticky;left:0;background:var(--paper);z-index:2}
+    .yr{font-size:64px}
+    .ticket{grid-template-columns:96px 1fr}
+    .ticket::before,.ticket::after{left:87px}
+    .perf{left:95px}
+    .sday{font-size:28px}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="yr">2027</div>
+  <div class="ht">
+    <h1>Product Management Conferences Almanac</h1>
+    <p>Product and AI conferences across India, the United States and the rest of the world. Click any conference to see how to get in.</p>
+  </div>
+</header>
+<section class="kpis" id="kpis"></section>
+
+<div class="bar"><div class="in">
+  <div class="seg" id="regions"></div>
+  <div class="chips" id="ways"></div>
+  <input class="search" id="q" placeholder="Search…">
+  <label class="tog"><input type="checkbox" id="confirmed"> Confirmed dates only</label>
+  <span class="count" id="count"></span>
+</div></div>
+
+<div class="wrap">
+  <div class="scroller"><div class="planner" id="planner"></div></div>
+  <div class="legend">
+    <span><i class="lg" style="--x:var(--india)"></i>India</span>
+    <span><i class="lg" style="--x:var(--us)"></i>United States</span>
+    <span><i class="lg" style="--x:var(--row)"></i>Rest of world</span>
+    <span><i class="lg" style="--x:var(--online);border-left-style:dashed"></i>Online</span>
+    <span style="color:var(--muted)">Grey text = the event continues from an earlier day</span>
+    <span class="yearround" id="yearround"></span>
+  </div>
+</div>
+
+<footer>curated by <b>tanayainbeta</b></footer>
+
+<div class="scrim" id="scrim"><div class="ticket" id="ticket"></div></div>
+
+<script src="data.js"></script>
+<script>
+const REG={india:{label:"India",short:"IN"},us:{label:"United States",short:"US"},row:{label:"Rest of world",short:"World"},online:{label:"Online",short:"Online"}};
+const MON={Jan:1,Feb:2,Mar:3,Apr:4,May:5,Jun:6,Jul:7,Aug:8,Sep:9,Oct:10,Nov:11,Dec:12};
+const WD=["S","M","T","W","T","F","S"];
+E.forEach(e=>{
+  const mm=e.ok&&e.m?e.d.match(/^([A-Z][a-z]{2}) (\d+)(?:–(?:([A-Z][a-z]{2}) )?(\d+))?$/):null;
+  if(mm){const sm=MON[mm[1]];e.start=new Date(2027,sm-1,+mm[2]);e.end=mm[4]?new Date(2027,(mm[3]?MON[mm[3]]:sm)-1,+mm[4]):e.start;}
+});
+
+const st={region:"all",ways:new Set(),q:"",confirmed:false};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const pass=e=>(st.region==="all"||e.r===st.region)&&(!st.confirmed||e.ok)&&(!st.ways.size||[...st.ways].some(w=>e.w.includes(w)))&&(!st.q||(e.n+" "+e.c+" "+e.f).toLowerCase().includes(st.q.toLowerCase()));
+
+function toolbar(){
+  const r=$("regions"); r.innerHTML="";
+  [["all","All"],["india","India"],["us","US"],["row","World"],["online","Online"]].forEach(([k,l])=>{
+    const b=document.createElement("button"); b.className=st.region===k?"on":"";
+    b.innerHTML=(k==="all"?"":`<span class="sw" style="background:var(--${k})"></span>`)+l;
+    b.onclick=()=>{st.region=k;draw()}; r.appendChild(b);
+  });
+  const w=$("ways"); w.innerHTML="";
+  Object.entries(WAYS).forEach(([k,v])=>{
+    const b=document.createElement("button"); b.className="chip"+(st.ways.has(k)?" on":""); b.textContent=v.label;
+    b.onclick=()=>{st.ways.has(k)?st.ways.delete(k):st.ways.add(k);draw()}; w.appendChild(b);
+  });
+}
+$("q").oninput=e=>{st.q=e.target.value.trim();draw()};
+$("confirmed").onchange=e=>{st.confirmed=e.target.checked;draw()};
+
+function chip(e,cont,extra=""){
+  return `<button class="ev ${e.r} ${cont?"cont":""} ${e.w.includes("free")?"free":""}" style="--rc:var(--${e.r})" data-i="${E.indexOf(e)}" title="${esc(e.n)} · ${esc(e.c)} · ${esc(e.d)}">${esc(e.n)}${extra}</button>`;
+}
+
+function draw(){
+  toolbar();
+  const L=E.filter(pass), dated=L.filter(e=>e.start);
+  let h=`<div class="corner"></div>`;
+  M.forEach((name,m)=>{
+    const ms=new Date(2027,m,1), me=new Date(2027,m+1,0);
+    const n=dated.filter(e=>e.start<=me&&e.end>=ms).length + L.filter(e=>!e.start&&e.m===m+1).length;
+    h+=`<div class="mh"><b>${name.slice(0,3)}</b><span>${n||""}</span></div>`;
+  });
+  for(let d=1; d<=31; d++){
+    h+=`<div class="dn">${d}</div>`;
+    for(let m=0;m<12;m++){
+      const date=new Date(2027,m,d);
+      if(date.getMonth()!==m){h+=`<div class="c na"></div>`;continue;}
+      const dow=date.getDay();
+      const evs=dated.filter(e=>e.start<=date&&e.end>=date).sort((a,b)=>a.start-b.start);
+      h+=`<div class="c ${dow===0||dow===6?"we":""} ${dow===1?"mon":""}"><span class="wd">${WD[dow]}</span>${evs.map(e=>chip(e,+e.start!==+date)).join("")}</div>`;
+    }
+  }
+  h+=`<div class="tbalbl">Date TBA</div>`;
+  for(let m=0;m<12;m++){
+    const t=L.filter(e=>!e.start&&e.m===m+1);
+    h+=`<div class="tba">${t.map(e=>chip(e,false,`<span class="when">${esc(e.c)}</span>`)).join("")}</div>`;
+  }
+  $("planner").innerHTML=h;
+
+  $("planner").querySelectorAll(".ev").forEach(b=>{
+    const i=b.dataset.i;
+    b.onclick=()=>openTicket(E[+i]);
+    b.onmouseenter=()=>$("planner").querySelectorAll(`.ev[data-i="${i}"]`).forEach(x=>x.classList.add("hl"));
+    b.onmouseleave=()=>$("planner").querySelectorAll(".ev.hl").forEach(x=>x.classList.remove("hl"));
+  });
+
+  const yr=L.filter(e=>e.m===0);
+  $("yearround").innerHTML=yr.length?`All year: ${yr.map(e=>`<button data-i="${E.indexOf(e)}">${esc(e.n)}</button>`).join(", ")}`:"";
+  $("yearround").querySelectorAll("button").forEach(b=>b.onclick=()=>openTicket(E[+b.dataset.i]));
+
+  kpis(L,dated);
+  $("count").textContent=L.length===E.length?"":`${L.length} of ${E.length} showing`;
+}
+
+
+function kpis(L,dated){
+  const tot=L.length||1;
+  const regs=[["india","India"],["us","US"],["row","World"],["online","Online"]].map(([k,l])=>[k,l,L.filter(e=>e.r===k).length]);
+  const perM=M.map((n,m)=>{const ms=new Date(2027,m,1),me=new Date(2027,m+1,0);return dated.filter(e=>e.start<=me&&e.end>=ms).length+L.filter(e=>!e.start&&e.m===m+1).length});
+  const max=Math.max(...perM,1), top=perM.indexOf(max);
+  const wk=["free","speak","scholar","volunteer","creator"].map(k=>[WAYS[k].label,L.filter(e=>e.w.includes(k)).length]);
+  const wmax=Math.max(...wk.map(x=>x[1]),1);
+  const noTicket=L.filter(e=>e.w.some(w=>w!=="apply")).length;
+  const now=new Date(); now.setHours(0,0,0,0);
+  const next=[...dated].filter(e=>e.end>=now).sort((a,b)=>a.start-b.start)[0];
+  const days=next?Math.max(0,Math.round((next.start-now)/864e5)):0;
+  const cities=new Set(L.map(e=>e.c)).size;
+  $("kpis").innerHTML=`
+    <div class="kpi">
+      <span class="kl">Conferences</span>
+      <div class="kv">${L.length}<small>in ${cities} cities</small></div>
+      <span class="ks">${dated.length} dates confirmed · ${L.length-dated.length} to be announced</span>
+      <div class="stackbar">${regs.map(([k,l,n])=>n?`<i title="${l}: ${n}" style="width:${n/tot*100}%;background:var(--${k})"></i>`:"").join("")}</div>
+      <div class="rlegend">${regs.map(([k,l,n])=>`<span><span class="sw" style="background:var(--${k})"></span>${l} <b>${n}</b></span>`).join("")}</div>
+    </div>
+    <div class="kpi">
+      <span class="kl">Busiest month</span>
+      <div class="kv">${L.length?M[top]:"—"}<small>${max} conferences</small></div>
+      <div class="spark">${perM.map((n,m)=>`<div class="${m===top&&n?"top":""}" title="${M[m]}: ${n}"><i style="height:${n/max*100}%"></i><span>${M[m][0]}</span></div>`).join("")}</div>
+    </div>
+    <div class="kpi">
+      <span class="kl">Ways in without buying a ticket</span>
+      <div class="kv">${Math.round(noTicket/tot*100)}%<small>of conferences offer at least one</small></div>
+      <div class="wbars">${wk.map(([l,n])=>`<span>${l}</span><span class="t"><i style="width:${n/wmax*100}%"></i></span><b>${n}</b>`).join("")}</div>
+    </div>
+    ${next?`<div class="kpi next" id="nextup">
+      <span class="kl">Next up</span>
+      <div class="nn">${esc(next.n)}</div>
+      <span class="ks">${esc(next.d)} · ${esc(next.c)}</span>
+      <div class="cd">${days===0?"<b>Today</b>":`<b>${days}</b> days to go`}</div>
+    </div>`:`<div class="kpi"><span class="kl">Next up</span><div class="ks" style="margin-top:8px">Nothing upcoming with these filters.</div></div>`}`;
+  if(next) $("nextup").onclick=()=>openTicket(next);
+}
+
+function openTicket(e){
+  const sm=e.start?M[e.start.getMonth()].slice(0,3).toUpperCase():(e.m?M[e.m-1].slice(0,3).toUpperCase():"ALL YEAR");
+  const sd=e.start?e.d.replace(/^[A-Za-z]{3} /,""):"TBA";
+  $("ticket").innerHTML=`
+    <button class="xclose" aria-label="Close">✕</button>
+    <div class="stub ${e.r}"><div class="smon">${sm}</div><div class="sday">${esc(sd)}</div><div class="syear">2027</div><div class="sreg">${esc(REG[e.r].short)}</div></div>
+    <div class="perf"></div>
+    <div class="tmain">
+      <div class="tkick">${esc(e.c)} · ${esc(e.p)}</div>
+      <h3>${esc(e.n)}</h3>
+      <p>${esc(e.f)}</p>
+      <div class="stamps">${e.w.map(w=>`<span class="stamp ${w==="free"?"free":""}">${esc(WAYS[w].label)}</span>`).join("")}</div>
+      <ul class="hows">${e.w.map(w=>`<li><b>${esc(WAYS[w].long)}.</b> ${esc(WAYS[w].how)}</li>`).join("")}</ul>
+      ${e.t?`<div class="tip">${esc(e.t)}</div>`:""}
+      ${e.u?`<a class="go" href="${esc(e.u)}" target="_blank" rel="noopener">Visit event site ↗</a>`:`<p class="tkick" style="margin-top:14px">No official 2027 page yet</p>`}
+      ${e.ok?"":`<p class="tkick" style="margin-top:10px">${esc(e.d)} · 2027 date not announced</p>`}
+    </div>`;
+  $("ticket").querySelector(".xclose").onclick=closeTicket;
+  $("scrim").classList.add("open");
+}
+function closeTicket(){$("scrim").classList.remove("open")}
+$("scrim").onclick=ev=>{if(ev.target.id==="scrim")closeTicket()};
+document.addEventListener("keydown",k=>{if(k.key==="Escape")closeTicket()});
+
+draw();
+</script>
+</body>
+</html>
